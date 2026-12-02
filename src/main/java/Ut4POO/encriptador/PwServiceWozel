@@ -1,0 +1,20 @@
+import org.jasypt.util.password.BasicPasswordEncryptor;
+
+public class PwServiceWozel {
+
+    private BasicPasswordEncryptor passwordEncryptor;
+
+    public PwServiceWozel() {
+        passwordEncryptor = new BasicPasswordEncryptor();
+    }
+
+    public String encriptarContrasena(String contrasena) {
+        return passwordEncryptor.encryptPassword(contrasena);
+    }
+
+    public boolean verificarContrasena(String contrasena,
+                                      String contrasenaEncriptada) {
+        return passwordEncryptor.checkPassword(
+            contrasena, contrasenaEncriptada);
+    }
+}
