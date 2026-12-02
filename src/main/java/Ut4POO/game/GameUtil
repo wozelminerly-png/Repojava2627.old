@@ -1,0 +1,18 @@
+public class GameUtil {
+
+    public static String ganador(int jugador1, int jugador2) {
+
+        if (jugador1 == jugador2) {
+            return "Empate";
+        }
+
+        if ((jugador1 == 0 && jugador2 == 2) ||
+            (jugador1 == 1 && jugador2 == 0) ||
+            (jugador1 == 2 && jugador2 == 1)) {
+
+            return "Gana el jugador 1";
+        }
+
+        return "Gana el jugador 2";
+    }
+}
