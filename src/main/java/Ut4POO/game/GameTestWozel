@@ -1,0 +1,25 @@
+import java.util.Random;
+
+public class GameTestWozel {
+
+    public static void main(String[] args) {
+
+        Random random = new Random();
+
+        String[] opciones = {"Piedra", "Papel", "Tijeras"};
+
+        for (int i = 1; i <= 10; i++) {
+
+            int jugador1 = random.nextInt(3);
+            int jugador2 = random.nextInt(3);
+
+            String resultado = GameUtil.ganador(jugador1, jugador2);
+
+            System.out.println("Partida " + i);
+            System.out.println("Jugador 1: " + opciones[jugador1]);
+            System.out.println("Jugador 2: " + opciones[jugador2]);
+            System.out.println(resultado);
+            System.out.println("-------------------");
+        }
+    }
+}
