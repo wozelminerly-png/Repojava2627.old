@@ -1,0 +1,26 @@
+package ut4POO.encriptador;
+
+public class PwServiceWozelTest {
+
+    public static void main(String[] args) {
+
+        PwServiceWozel servicio = new PwServiceWozel();
+
+        String password = "miSuperPassword";
+
+        String passwordEncriptada =
+            servicio.encriptarContrasena(password);
+
+        System.out.println("Prueba de alumna Minerly Wozel");
+
+        System.out.println("La contraseña encriptada es: "
+                           + passwordEncriptada);
+
+        boolean esValida =
+            servicio.verificarContrasena(
+                password, passwordEncriptada);
+
+        System.out.println("La contraseña encriptada es válida: "
+                           + esValida);
+    }
+}
