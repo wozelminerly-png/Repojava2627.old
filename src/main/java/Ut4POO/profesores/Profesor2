@@ -1,0 +1,106 @@
+package ut4POO.profesores;
+
+import java.util.Objects;
+
+public abstract class Profesor {
+
+	public enum Asignaturas {
+
+		BBDD,
+		MARCAS,
+		PROGRAMACION,
+		ENTORNOS,
+		INTERFACES
+	}
+	
+	private String dniProfesor;
+	private String nombre;
+	private String apellidos;
+	private int edad;
+	private float nomina;
+	private Asignaturas modulo;
+	
+	public Profesor(String dniProfesor, String nombre, String apellidos, int edad, Asignaturas modulo) {
+		super();
+		this.dniProfesor = dniProfesor;
+		this.nombre = nombre;
+		this.apellidos = apellidos;
+		this.edad = edad;
+		this.modulo = modulo;
+	}
+
+	public String getDniProfesor() {
+		return dniProfesor;
+	}
+
+	public void setDniProfesor(String dniProfesor) {
+		this.dniProfesor = dniProfesor;
+	}
+
+	public String getNombre() {
+		return nombre;
+	}
+
+	public void setNombre(String nombre) {
+		this.nombre = nombre;
+	}
+
+	public String getApellidos() {
+		return apellidos;
+	}
+
+	public void setApellidos(String apellidos) {
+		this.apellidos = apellidos;
+	}
+
+	public int getEdad() {
+		return edad;
+	}
+
+	public void setEdad(int edad) {
+		this.edad = edad;
+	}
+
+	public float getNomina() {
+		return nomina;
+	}
+
+	public void setNomina(float nomina) {
+		this.nomina = nomina;
+	}
+
+	public Asignaturas getModulo() {
+		return modulo;
+	}
+
+	public void setModulo(Asignaturas modulo) {
+		this.modulo = modulo;
+	}
+	public abstract void importeNomina(float sueldoBase,
+            float complementos);
+
+	@Override
+	public int hashCode() {
+		return Objects.hash(Float.valueOf(nomina));
+	}
+
+	@Override
+	public boolean equals(Object obj) {
+		if (this == obj)
+			return true;
+		
+		if (!(obj instanceof Profesor))
+			return false;
+		Profesor other = (Profesor) obj;
+		return Float.floatToIntBits(nomina) == Float.floatToIntBits(other.nomina);
+	}
+
+	@Override
+	public String toString() {
+		return "Profesor [dniProfesor=" + dniProfesor + ", nombre=" + nombre + ", apellidos=" + apellidos + ", edad="
+				+ edad + ", nomina=" + nomina + ", modulo=" + modulo + "]";
+	}
+
+	
+	
+}
